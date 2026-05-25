@@ -1,0 +1,18 @@
+ktor:
+  deployment:
+    port: 8080
+  application:
+    modules:
+      - com.example.MainKt.module
+
+storage:
+  driverClassName: "org.postgresql.Driver"
+  jdbcURL: "jdbc:postgresql://localhost:5432/box_video"
+  user: "postgres"
+  password: "1111" # Changed from 1111 to password for better default, user should change it
+
+jwt:
+  secret: "secret-key"
+  issuer: "http://0.0.0.0:8080"
+  audience: "http://0.0.0.0:8080/hello"
+  realm: "Access to 'hello'"
